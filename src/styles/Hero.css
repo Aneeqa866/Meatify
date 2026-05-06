@@ -1,0 +1,24 @@
+.hero {
+  
+  color: white;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.hero h1 {
+  margin-bottom: 44px;
+  font-weight: 600;
+  color: white;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px;
+}
+.text-align {
+  
+  text-align: center;
+  color: #FFFFFF;
+}
+.hero-img {
+  width: 100%;
+  margin-top: 30px;
+
+}

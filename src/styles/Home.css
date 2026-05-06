@@ -1,0 +1,11 @@
+.home-container{
+   background-image: url("../assets/meat-hero.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  height: 100vh;
+  width: 100%;
+position: relative;
+}

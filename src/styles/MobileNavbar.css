@@ -1,0 +1,160 @@
+/* Mobile navbar — only visible on <=1024px. Desktop navbar handles wider screens. */
+
+.mnav,
+.mnav-backdrop,
+.mnav-dropdown {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .mnav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    background: #000;
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .mnav-logo {
+    background: #e71515;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    box-sizing: border-box;
+  }
+
+  .mnav-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* Hamburger */
+  .mnav-burger {
+    width: 36px;
+    height: 28px;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    position: relative;
+    z-index: 1002;
+  }
+
+  .mnav-burger span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #fff;
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.2s ease, top 0.3s ease;
+  }
+
+  .mnav-burger span:nth-child(1) { top: 2px; }
+  .mnav-burger span:nth-child(2) { top: 12px; }
+  .mnav-burger span:nth-child(3) { top: 22px; }
+
+  .mnav-burger.is-open span:nth-child(1) {
+    top: 12px;
+    transform: rotate(45deg);
+  }
+  .mnav-burger.is-open span:nth-child(2) {
+    opacity: 0;
+  }
+  .mnav-burger.is-open span:nth-child(3) {
+    top: 12px;
+    transform: rotate(-45deg);
+  }
+
+  /* Backdrop overlay */
+  .mnav-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 999;
+  }
+
+  .mnav-backdrop.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Dropdown panel — slides down from below the navbar */
+  .mnav-dropdown {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: #0a0a0a;
+    color: #fff;
+    z-index: 1001;
+    padding: 100px 28px 32px;
+    transform: translateY(-100%);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    max-height: 100vh;
+    overflow-y: auto;
+  }
+
+  .mnav-dropdown.is-open {
+    transform: translateY(0);
+  }
+
+  .mnav-dropdown ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .mnav-dropdown li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 16px;
+    text-align: center;
+  }
+
+  .mnav-dropdown li:last-child {
+    border-bottom: 0;
+    padding-top: 8px;
+  }
+
+  .mnav-dropdown a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 500;
+    display: inline-block;
+  }
+
+  .mnav-dropdown a:hover {
+    opacity: 0.8;
+  }
+
+  .mnav-cta {
+    background: #e71515;
+    color: #fff;
+    padding: 12px 28px;
+    border-radius: 25px;
+    border: 0;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,49 @@
+.features {
+  text-align: center;
+  padding: 60px 20px;
+  background: #fff;
+  color: #e32323;
+   margin-bottom: 60px;
+   margin-top: 100px;
+  
+}
+.features .textalign p {
+  text-align: center;
+  color: #000;
+  margin-bottom: 44px;
+  font-weight: 500; /* Adjusted from 800 for better readability as a paragraph */
+}
+
+
+.feature-labels {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 30px;
+  font-weight: 600;
+  font-size: 16px;
+  color: #000;
+}
+
+.feature-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.feature-icon {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+@media (max-width: 768px) {
+  .feature-labels {
+     align-self: center;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .features{
+    margin-top: unset;
+  }
+}
